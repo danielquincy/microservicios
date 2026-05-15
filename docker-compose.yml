@@ -1,0 +1,44 @@
+version: '3'
+services:
+  #db-inventario - Base de datos de Inventario
+  db-inventario:
+    container_name: db-inventario
+    image: postgres:10-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ms_inventario
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: temporal*123
+    ports:
+      - 5431:5431
+    expose:
+      - 5431
+    command: -p 5431
+
+  #db-ordenes - Base de datos de Ordenes
+  db-ordenes:
+    container_name: db-ordenes
+    image: mysql:9.1.0
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: ms_ordenes
+      MYSQL_ROOT_PASSWORD: temporal*123
+    ports:
+      - 3307:3306
+    expose:
+      - 3306
+
+  #db-producto - Base de datos de Productos
+  db-productos:
+      container_name: db-productos
+      image: postgres:10-alpine
+      restart: unless-stopped
+      environment:
+        POSTGRES_DB: ms_productos
+        POSTGRES_USER: admin
+        POSTGRES_PASSWORD: temporal*123
+      ports:
+        - 5432:5432
+      expose:
+        - 5432
+      command: -p 5432
